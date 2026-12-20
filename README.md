@@ -17,6 +17,25 @@ GitHub applies the files in this repository to any `lele-*` repository that does
 This repository is the only exception to the `lele-` naming prefix, because GitHub requires the exact name `.github`.
 See [ADR-0002](https://github.com/lele4all/lele-playground/blob/main/docs/adr/0002-hybrid-repository-strategy-and-naming.md).
 
+## Reusable workflows
+
+Workflows that more than two repositories need live here and are called with `workflow_call`.
+
+| Workflow | Purpose |
+| --- | --- |
+| [`reusable-docs-quality.yml`](.github/workflows/reusable-docs-quality.yml) | Markdown lint and link check |
+
+Call it from a repository that has `.markdownlint.jsonc` and `lychee.toml` at its root:
+
+```yaml
+jobs:
+  docs:
+    uses: lele4all/.github/.github/workflows/reusable-docs-quality.yml@main
+```
+
+The reasoning, including why callers use `@main`, is recorded in
+ADR-0010 in the [ecosystem decision records](https://github.com/lele4all/lele-playground/tree/main/docs/adr).
+
 ## License
 
 Code is licensed under the [MIT License](LICENSE). Documentation is licensed under [CC BY 4.0](LICENSE-DOCS).
