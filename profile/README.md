@@ -25,6 +25,7 @@ Every learning repository follows the same progression:
 
 - Ask questions and share ideas in [Discussions](https://github.com/lele4all/lele-playground/discussions).
 - Report problems or suggest content through issues.
+- Fix mistakes or improve lessons with a pull request.
 - Read the [contribution guide](https://github.com/lele4all/.github/blob/main/CONTRIBUTING.md).
 
 Code is licensed under MIT and educational content under CC BY 4.0.
