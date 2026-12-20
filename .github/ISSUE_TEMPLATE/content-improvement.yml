@@ -1,0 +1,32 @@
+name: Content improvement
+description: Typos, unclear explanations, outdated information, or missing examples.
+title: "[Content]: "
+labels: ["content"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: File or section to improve.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of improvement
+      options:
+        - Typo or grammar
+        - Unclear explanation
+        - Outdated information
+        - Missing example or exercise
+        - Broken link
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What should change, and why? Add references when possible.
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+name: Topic proposal
+description: Suggest a new topic, exercise, challenge, or project.
+title: "[Proposal]: "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        LeLe grows incrementally with limited maintainer time. Proposals are welcome but are scheduled
+        according to the [roadmap](https://github.com/lele4all/lele-playground/blob/main/ROADMAP.md).
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Suggested level
+      options:
+        - 00-prerequisites
+        - 01-beginner
+        - 02-intermediate
+        - 03-advanced
+        - 04-expert
+        - 05-real-world-projects
+    validations:
+      required: true
+  - type: textarea
+    id: objectives
+    attributes:
+      label: Learning objectives
+      description: What will the learner be able to do afterwards?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Prerequisites, references, cost considerations, related repositories.

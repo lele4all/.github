@@ -1,0 +1,39 @@
+name: Bug report
+description: Something is broken, incorrect, or does not work as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: File, directory, or URL where the problem happens.
+      placeholder: 01-beginner/02-images/README.md
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include error messages and logs. Remove any secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `docker compose up`
+        2. ...
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and relevant tool versions.
+      placeholder: Windows 11, Docker Desktop 4.x
