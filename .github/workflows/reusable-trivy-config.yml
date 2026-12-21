@@ -1,0 +1,53 @@
+# Reusable misconfiguration scan for every LeLe repository with infrastructure files
+# (Dockerfiles, Kubernetes manifests, Helm charts, Terraform).
+# Trivy is downloaded at a pinned version and checked against its SHA-256 checksum.
+# No third-party action installs it: see the trivy-action compromise of March 2026
+# (https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23).
+# Deliberately insecure lesson examples are listed, with a reason, in the caller's .trivyignore.
+# Decision: ADR-0010 in https://github.com/lele4all/lele-playground/tree/main/docs/adr
+name: reusable-trivy-config
+
+on:
+  workflow_call:
+    inputs:
+      skip-dirs:
+        description: Space-separated folders to skip, relative to the repository root (for example ".github kind").
+        type: string
+        default: ".github"
+      severity:
+        description: Severities that fail the build.
+        type: string
+        default: "CRITICAL,HIGH"
+
+permissions:
+  contents: read
+
+env:
+  # Reviewed quarterly, together with the other pinned tools.
+  TRIVY_VERSION: "0.77.0"
+  TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+
+jobs:
+  trivy-config:
+    name: Scan for misconfigurations (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Trivy
+        # Download outside the checkout, so no file in the repository can clash with the archive.
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfLO "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" | sha256sum --check
+          tar -xzf "trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" trivy
+          sudo mv trivy /usr/local/bin/
+      - name: Fail on ${{ inputs.severity }} misconfigurations
+        env:
+          SKIP_DIRS: ${{ inputs.skip-dirs }}
+          SEVERITY: ${{ inputs.severity }}
+        run: |
+          args=()
+          for dir in ${SKIP_DIRS}; do
+            args+=(--skip-dirs "${dir}")
+          done
+          trivy config "${args[@]}" --severity "${SEVERITY}" --exit-code 1 .

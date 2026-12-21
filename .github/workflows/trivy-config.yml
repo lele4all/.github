@@ -1,0 +1,21 @@
+name: trivy-config
+
+# Tests the reusable workflow by local path before it reaches the callers (ADR-0010).
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/reusable-trivy-config.yml"
+      - ".github/workflows/trivy-config.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    uses: ./.github/workflows/reusable-trivy-config.yml

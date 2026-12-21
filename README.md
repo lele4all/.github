@@ -24,13 +24,26 @@ Workflows that more than two repositories need live here and are called with `wo
 | Workflow | Purpose |
 | --- | --- |
 | [`reusable-docs-quality.yml`](.github/workflows/reusable-docs-quality.yml) | Markdown lint and link check |
+| [`reusable-trivy-config.yml`](.github/workflows/reusable-trivy-config.yml) | Misconfiguration scan with a pinned, checksum-verified Trivy CLI |
 
-Call it from a repository that has `.markdownlint.jsonc` and `lychee.toml` at its root:
+Call the docs checks from a repository that has `.markdownlint.jsonc` and `lychee.toml` at its root:
 
 ```yaml
 jobs:
   docs:
     uses: lele4all/.github/.github/workflows/reusable-docs-quality.yml@main
+```
+
+Call the misconfiguration scan from a repository with Dockerfiles, Kubernetes manifests, Helm charts, or Terraform.
+Deliberately insecure lesson examples go in that repository's `.trivyignore`, with a reason:
+
+```yaml
+jobs:
+  trivy:
+    uses: lele4all/.github/.github/workflows/reusable-trivy-config.yml@main
+    with:
+      skip-dirs: ".github"        # space-separated; default ".github"
+      severity: "CRITICAL,HIGH"   # default
 ```
 
 The reasoning, including why callers use `@main`, is recorded in
