@@ -1,5 +1,9 @@
 # LeLe — Let's Learn
 
+<p align="center">
+  <img src="assets/lele4all-logo.png" alt="LeLe4all logo: an open book drawn as a network of connected nodes, with the text LeLe4all, Let's Learn!" width="320">
+</p>
+
 **Learn by doing. Build by practicing. Grow by sharing.**
 
 LeLe is an open-source educational ecosystem for people who want to learn technology through practice:
